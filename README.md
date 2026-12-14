@@ -1,6 +1,6 @@
 # awdl-guard
 
-Automatically disables AWDL (Apple Wireless Direct Link) on macOS while a game-streaming app is running, and re-enables it when the app quits.
+Automatically disables AWDL (Apple Wireless Direct Link) on macOS while a game-streaming app (PXPlay by default) is running, and re-enables it when the app quits.
 
 ## Why
 
@@ -14,6 +14,11 @@ Measured on an M2 MacBook Air, pinging a wired PS5 over 5 GHz Wi-Fi:
 | off | 2.4–4.5 ms, flat |
 
 Running `sudo ifconfig awdl0 down` once doesn't stick, because macOS brings AWDL back up within seconds. awdl-guard keeps it down for as long as the app is running.
+
+## Requirements
+
+- macOS (tested on an M2 MacBook Air)
+- **PXPlay.** awdl-guard is built around PXPlay. By default it only acts while a process named exactly `PXPlay` is running. Without PXPlay it does nothing and AWDL stays on. You can configure another streaming app instead (see [Configure](#configure)), but only PXPlay has been tested.
 
 ## How it works
 
