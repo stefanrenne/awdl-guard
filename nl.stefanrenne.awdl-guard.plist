@@ -12,7 +12,7 @@
   <key>EnvironmentVariables</key>
   <dict>
     <key>APP_NAMES</key>
-    <string>PXPlay,RemotePlay</string>
+    <string>PXPlay,RemotePlay,chiaki</string>
   </dict>
   <key>RunAtLoad</key>
   <true/>

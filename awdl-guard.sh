@@ -1,6 +1,6 @@
 #!/bin/bash
 # awdl-guard: keeps AWDL (awdl0) down while a game-streaming app runs
-# (default: PXPlay or Sony's PS Remote Play, process "RemotePlay"), and brings it back up when it quits.
+# (default: PXPlay, Sony's PS Remote Play ("RemotePlay") or chiaki-ng ("chiaki")), and brings it back up when it quits.
 # Runs as root via the LaunchDaemon nl.stefanrenne.awdl-guard.
 #
 # APP_NAMES is a comma-separated list. Each entry is either:
@@ -10,7 +10,7 @@
 #     app bundle whatever its executable is called.
 # APP_NAME (single entry) is still honoured for older plists.
 
-APPS="${APP_NAMES:-${APP_NAME:-PXPlay,RemotePlay}}"
+APPS="${APP_NAMES:-${APP_NAME:-PXPlay,RemotePlay,chiaki}}"
 IFACE="awdl0"
 guarding=0
 active=""

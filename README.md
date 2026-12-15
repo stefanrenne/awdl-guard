@@ -1,6 +1,6 @@
 # awdl-guard
 
-Automatically disables AWDL (Apple Wireless Direct Link) on macOS while a game-streaming app (PXPlay or Sony's official PS Remote Play by default) is running, and re-enables it when the app quits.
+Automatically disables AWDL (Apple Wireless Direct Link) on macOS while a game-streaming app (PXPlay, Sony's official PS Remote Play or chiaki-ng by default) is running, and re-enables it when the app quits.
 
 ## Why
 
@@ -18,7 +18,7 @@ Running `sudo ifconfig awdl0 down` once doesn't stick, because macOS brings AWDL
 ## Requirements
 
 - macOS (tested on an M2 MacBook Air)
-- **PXPlay or PS Remote Play.** By default awdl-guard acts while a process named exactly `PXPlay` runs, or `RemotePlay` (Sony's official PS Remote Play app, `/Applications/RemotePlay.app`). Without one of them it does nothing and AWDL stays on. You can configure other streaming apps (see [Configure](#configure)). PXPlay has been tested on an M2 MacBook Air. PS Remote Play is detected by its process name `RemotePlay`.
+- **PXPlay, PS Remote Play or chiaki-ng.** By default awdl-guard acts while a process named exactly `PXPlay`, `RemotePlay` (Sony's official PS Remote Play app, `/Applications/RemotePlay.app`) or `chiaki` (chiaki-ng, `/Applications/chiaki-ng.app`) runs. Without one of them it does nothing and AWDL stays on. You can configure other streaming apps (see [Configure](#configure)). PXPlay has been tested on an M2 MacBook Air. PS Remote Play and chiaki-ng are detected by their process names, `RemotePlay` and `chiaki`.
 
 ## How it works
 
@@ -47,12 +47,12 @@ sudo launchctl print system/nl.stefanrenne.awdl-guard | grep -E "state|pid"
 The apps are set in `nl.stefanrenne.awdl-guard.plist` (`APP_NAMES`, a comma-separated list). The default is:
 
 ```
-PXPlay,RemotePlay
+PXPlay,RemotePlay,chiaki
 ```
 
 Each entry is matched case-insensitively, in one of two ways:
 
-- **Without a `/`:** the exact process name, e.g. `PXPlay`, `RemotePlay` or `chiaki`. To find it, run `pgrep -il <name>` while the app is open.
+- **Without a `/`:** the exact process name, e.g. `PXPlay` or `RemotePlay`. To find it, run `pgrep -il <name>` while the app is open.
 - **With a `/`:** anywhere in the full command line, e.g. `RemotePlay.app/Contents/MacOS/`. This matches every process inside an app bundle, whatever its executable is called. To check it, run `pgrep -ilf "<entry>"` while the app is open.
 
 An older plist with a single `APP_NAME` still works.
