@@ -11,8 +11,8 @@
   </array>
   <key>EnvironmentVariables</key>
   <dict>
-    <key>APP_NAME</key>
-    <string>PXPlay</string>
+    <key>APP_NAMES</key>
+    <string>PXPlay,RemotePlay</string>
   </dict>
   <key>RunAtLoad</key>
   <true/>
